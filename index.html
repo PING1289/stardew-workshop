@@ -37,10 +37,11 @@
   .lb-desc{margin:0;color:#6b543c;font-size:15px}
   .lb-close{flex:none;background:linear-gradient(180deg,#ffe08a,#e5a53a);color:#3b2415;border:2px solid #8a5a20;border-radius:10px;font-size:16px;font-weight:700;padding:8px 18px;cursor:pointer;box-shadow:0 3px 0 #8a5a20}
   .lb-close:hover{filter:brightness(1.05)}
-  .dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
-  .dl .card{background:#fff8e6;border:3px solid #b98b45;border-radius:10px;padding:16px 18px}
+  .dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;align-items:stretch}
+  .dl .card{display:flex;flex-direction:column;background:#fff8e6;border:3px solid #b98b45;border-radius:10px;padding:16px 18px}
   .dl .card h3{margin:0 0 6px;font-size:18px;color:#5c3c1c}
-  .dl .card p{margin:0 0 10px;font-size:14px;color:#6b543c}
+  .dl .card p{margin:0 0 14px;font-size:14px;color:#6b543c}
+  .dl .card .btn{align-self:flex-start;margin-top:auto;margin-bottom:4px}
   .tag{display:inline-block;background:#e5a53a;color:#3b2415;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;margin-left:6px}
   ol{margin:6px 0 0;padding-left:22px}
   a{color:#0b5a8a}
@@ -116,7 +117,7 @@
       <div class="card">
         <h3>В браузере (HTML)</h3>
         <p>Один файл, открывается двойным кликом, интернет не нужен.</p>
-        <a class="btn" href="stardew-workshop.html" download>Скачать страницу (1,9 МБ)</a>
+        <a class="btn" href="stardew-workshop.html" download>Скачать страницу (<span id="htmlSize">1,90 МБ</span>)</a>
       </div>
       <div class="card">
         <h3>Windows-приложение <span class="tag">Releases</span></h3>
@@ -239,6 +240,16 @@
       try { localStorage.setItem('stardew-site-theme', t); } catch (e) {}
     });
   });
+})();
+
+(function () {
+  var el = document.getElementById('htmlSize');
+  if (!el || !window.fetch) return;
+  fetch('stardew-workshop.html', { method: 'HEAD', cache: 'no-store' }).then(function (r) {
+    var len = Number(r.headers.get('Content-Length'));
+    if (!r.ok || !len) return;
+    el.textContent = (len / 1048576).toFixed(2).replace('.', ',') + ' МБ';
+  }).catch(function () {});
 })();
 </script>
 </body>
