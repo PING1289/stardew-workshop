@@ -241,16 +241,6 @@
     });
   });
 })();
-
-(function () {
-  var el = document.getElementById('htmlSize');
-  if (!el || !window.fetch) return;
-  fetch('stardew-workshop.html', { method: 'HEAD', cache: 'no-store' }).then(function (r) {
-    var len = Number(r.headers.get('Content-Length'));
-    if (!r.ok || !len) return;
-    el.textContent = (len / 1048576).toFixed(2).replace('.', ',') + ' МБ';
-  }).catch(function () {});
-})();
 </script>
 </body>
 </html>
